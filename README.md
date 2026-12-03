@@ -3,7 +3,7 @@
 3D-печать на заказ в Ташкенте: фиджеты, многогранники, фигурки, подарки и детали.
 Telegram для заказов: @sappern · канал: @pechat3d11
 
-**Сайт:** https://printlab-cqz8.vercel.app
+**Сайт:** https://printlab-uz.vercel.app
 
 Если смените адрес в Vercel (Settings → Domains), замените его в `index.html`
 в строках `canonical`, `og:url` и `og:image` — иначе превью ссылки будет со старым адресом.
