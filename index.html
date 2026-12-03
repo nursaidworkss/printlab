@@ -7,6 +7,9 @@
   <meta name="description" content="3D-печать на заказ в Ташкенте: фиджеты, многогранники, фигурки, подарки и детали. Печать по фото или идее, доставка по Ташкенту. Заказ в Telegram.">
   <meta name="theme-color" content="#F3F5F9">
   <link rel="icon" href="assets/brand/favicon.svg" type="image/svg+xml">
+  <link rel="icon" href="assets/brand/icon-192.png" type="image/png" sizes="192x192">
+  <link rel="apple-touch-icon" href="assets/brand/apple-touch-icon.png">
+  <link rel="manifest" href="site.webmanifest">
   <link rel="canonical" href="https://printlab-uz.vercel.app/">
 
   <!-- Превью ссылки в Telegram, Instagram и других мессенджерах -->
@@ -22,6 +25,24 @@
   <meta property="og:locale" content="ru_RU">
   <meta property="og:locale:alternate" content="uz_UZ">
   <meta name="twitter:card" content="summary_large_image">
+
+  <!-- Данные для поисковиков (Google, Яндекс): кто мы и как связаться -->
+  <script type="application/ld+json">
+  {
+    "@context": "https://schema.org",
+    "@type": "LocalBusiness",
+    "name": "PrintLab 3D",
+    "description": "3D-печать на заказ в Ташкенте: фиджеты, многогранники, фигурки, подарки и детали по фото или идее.",
+    "url": "https://printlab-uz.vercel.app/",
+    "image": "https://printlab-uz.vercel.app/assets/img/og-cover.jpg",
+    "logo": "https://printlab-uz.vercel.app/assets/brand/icon-512.png",
+    "telephone": "+998934767885",
+    "address": { "@type": "PostalAddress", "addressLocality": "Ташкент", "addressCountry": "UZ" },
+    "areaServed": { "@type": "City", "name": "Ташкент" },
+    "sameAs": ["https://t.me/pechat3d11"],
+    "knowsLanguage": ["ru", "uz"]
+  }
+  </script>
 
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
@@ -47,7 +68,7 @@
 
       <nav class="menu" id="menu" aria-label="Разделы">
         <a href="#what" data-i18n="nav.what">Что печатаем</a>
-        <a href="#how" data-i18n="nav.how">Как заказать</a>
+        <a href="#order" data-i18n="nav.order">Собрать заказ</a>
         <a href="#tech" data-i18n="nav.tech">Принтер</a>
         <a href="#faq" data-i18n="nav.faq">Вопросы</a>
         <a href="#contacts" data-i18n="nav.contacts">Контакты</a>
@@ -97,8 +118,8 @@
             <span class="mono" data-i18n="viewer.label">Живая модель</span>
             <span class="viewer__status mono"><i></i><span id="layerStatus">Слой</span> <b id="layerNum">01 / 60</b></span>
           </div>
-          <canvas class="viewer__canvas" id="model" role="img" aria-label="3D-модель многогранника, которая печатается слой за слоем" data-i18n-aria="viewer.hint"></canvas>
-          <p class="viewer__hint mono" data-i18n="viewer.hint">Крутите модель мышью или пальцем</p>
+          <canvas class="viewer__canvas" id="model" tabindex="0" role="img" aria-label="3D-модель многогранника, которая печатается слой за слоем" data-i18n-aria="viewer.hint"></canvas>
+          <p class="viewer__hint mono"><span data-i18n="viewer.hint">Крутите модель мышью или пальцем</span><span class="viewer__keys" data-i18n="viewer.keys">Клавиши ← → тоже вращают модель</span></p>
 
           <div class="viewer__controls">
             <div class="ctrl">
@@ -107,6 +128,7 @@
                 <button type="button" data-shape="ico" aria-pressed="true" data-i18n="shape.ico">Икосаэдр</button>
                 <button type="button" data-shape="octa" aria-pressed="false" data-i18n="shape.octa">Октаэдр</button>
                 <button type="button" data-shape="pyramid" aria-pressed="false" data-i18n="shape.pyramid">Пирамидка</button>
+                <button type="button" data-shape="dodeca" aria-pressed="false" data-i18n="shape.dodeca">Кубик D12</button>
               </div>
             </div>
             <div class="ctrl">
@@ -197,6 +219,14 @@
             </div>
           </article>
         </div>
+
+        <div class="more reveal">
+          <p data-i18n="what.more">Свежие работы — в Telegram-канале</p>
+          <a class="btn btn--ghost" data-contact="channel" href="https://t.me/pechat3d11" target="_blank" rel="noopener">
+            <svg class="ico" viewBox="0 0 24 24" aria-hidden="true"><path d="M21 4 3 11l6 2 2 6 3-4 5 4Z"/><path d="m9 13 12-9"/></svg>
+            <span data-i18n="what.moreBtn">Открыть канал</span> <span data-text="channel">@pechat3d11</span>
+          </a>
+        </div>
       </div>
     </section>
 
@@ -213,6 +243,122 @@
           <li class="reveal"><span class="steps__n mono">03</span><h3 data-i18n="how.s3">Печать</h3><p data-i18n="how.s3Text">Печатаю на 3D-принтере слой за слоем. Могу прислать фото процесса.</p></li>
           <li class="reveal"><span class="steps__n mono">04</span><h3 data-i18n="how.s4">Получите</h3><p data-i18n="how.s4Text">Доставка по Ташкенту. Условия обсудим в переписке.</p></li>
         </ol>
+        <p class="steps__more reveal"><a class="link" href="#order" data-i18n="how.s1Link">или соберите заявку ниже ↓</a></p>
+      </div>
+    </section>
+
+    <!-- ===== Конструктор заказа: собирает текст и открывает Telegram ===== -->
+    <section class="section" id="order">
+      <div class="wrap">
+        <header class="head reveal">
+          <p class="kicker mono" data-i18n="order.kicker">Слой 03 — конструктор заказа</p>
+          <h2 class="h2" data-i18n="order.title">Соберите заявку за минуту</h2>
+          <p class="lead" data-i18n="order.lead">Отметьте, что нужно, — сайт составит сообщение, а вы отправите его в Telegram. Цену посчитаю в ответ.</p>
+        </header>
+
+        <div class="order reveal" id="orderRoot">
+          <form class="order__form" id="orderForm" novalidate>
+            <fieldset class="q">
+              <legend><span class="q__n mono">01</span><span data-i18n="order.what">Что напечатать</span></legend>
+              <div class="opts">
+                <label class="opt"><input type="radio" name="what" value="fidget" checked><span data-i18n="order.w.fidget">Фиджет</span></label>
+                <label class="opt"><input type="radio" name="what" value="poly"><span data-i18n="order.w.poly">Многогранник / кубик</span></label>
+                <label class="opt"><input type="radio" name="what" value="gift"><span data-i18n="order.w.gift">Подарок или декор</span></label>
+                <label class="opt"><input type="radio" name="what" value="figure"><span data-i18n="order.w.figure">Фигурка</span></label>
+                <label class="opt"><input type="radio" name="what" value="part"><span data-i18n="order.w.part">Деталь / запчасть</span></label>
+                <label class="opt"><input type="radio" name="what" value="other"><span data-i18n="order.w.other">Другое</span></label>
+              </div>
+            </fieldset>
+
+            <fieldset class="q">
+              <legend><span class="q__n mono">02</span><span data-i18n="order.size">Размер — самая длинная сторона</span></legend>
+              <div class="size">
+                <!-- стол принтера 26 см и ваша деталь в масштабе -->
+                <svg class="size__viz" viewBox="0 0 120 128" aria-hidden="true">
+                  <rect class="size__bed" x="10" y="10" width="100" height="100" rx="3"/>
+                  <rect class="size__box" id="sizeBox" x="40" y="80" width="30" height="30" rx="2"/>
+                  <text class="size__cap" x="60" y="124" text-anchor="middle" data-i18n="order.bed">стол 26 см</text>
+                </svg>
+                <div class="size__ctl">
+                  <output class="size__out" id="sizeOut" for="size">≈ 8 см</output>
+                  <input class="range" type="range" id="size" min="2" max="26" step="1" value="8" aria-describedby="sizeHint" data-i18n-aria="order.size">
+                  <p class="size__hint" id="sizeHint">помещается в ладони</p>
+                  <label class="check"><input type="checkbox" id="sizeUnknown"><span data-i18n="order.sizeUnknown">Размер пока не знаю</span></label>
+                  <label class="check"><input type="checkbox" id="sizeBig"><span data-i18n="order.sizeBig">Нужно больше 26 см — печать частями</span></label>
+                </div>
+              </div>
+            </fieldset>
+
+            <div class="q-row">
+              <fieldset class="q">
+                <legend><span class="q__n mono">03</span><span data-i18n="order.mat">Пластик</span></legend>
+                <div class="opts">
+                  <label class="opt"><input type="radio" name="mat" value="PLA"><span>PLA</span></label>
+                  <label class="opt"><input type="radio" name="mat" value="PETG"><span>PETG</span></label>
+                  <label class="opt"><input type="radio" name="mat" value="TPU"><span>TPU</span></label>
+                  <label class="opt"><input type="radio" name="mat" value="help" checked><span data-i18n="order.matHelp">Подскажите</span></label>
+                </div>
+              </fieldset>
+              <fieldset class="q">
+                <legend><span class="q__n mono">04</span><span data-i18n="order.color">Цвет</span></legend>
+                <div class="sws" id="orderColors"></div>
+              </fieldset>
+            </div>
+
+            <div class="q-row">
+              <fieldset class="q">
+                <legend><span class="q__n mono">05</span><span data-i18n="order.qty">Количество</span></legend>
+                <div class="stepper">
+                  <button type="button" data-step="-1" aria-label="Меньше" data-i18n-aria="order.less">−</button>
+                  <input type="number" id="qty" name="qty" min="1" max="999" value="1" inputmode="numeric" aria-label="Количество" data-i18n-aria="order.qty">
+                  <button type="button" data-step="1" aria-label="Больше" data-i18n-aria="order.more">+</button>
+                </div>
+              </fieldset>
+              <fieldset class="q">
+                <legend><span class="q__n mono">06</span><span data-i18n="order.when">Срок</span></legend>
+                <div class="opts">
+                  <label class="opt"><input type="radio" name="when" value="any" checked><span data-i18n="order.whenAny">Не срочно</span></label>
+                  <label class="opt"><input type="radio" name="when" value="date"><span data-i18n="order.whenDate">К дате</span></label>
+                </div>
+                <div class="date" id="dateWrap" hidden>
+                  <input type="date" id="orderDate" aria-label="Дата" data-i18n-aria="order.date">
+                </div>
+              </fieldset>
+            </div>
+
+            <fieldset class="q">
+              <legend><span class="q__n mono">07</span><label for="orderNote" data-i18n="order.note">Комментарий</label></legend>
+              <textarea id="orderNote" rows="3" maxlength="400" placeholder="Например: надпись «С днём рождения» или прочная деталь для полки…" data-i18n-ph="order.notePh"></textarea>
+            </fieldset>
+          </form>
+
+          <aside class="order__out" aria-labelledby="orderPreviewTitle">
+            <div class="tgw">
+              <div class="tgw__top">
+                <img src="assets/brand/avatar.jpg" width="40" height="40" alt="" decoding="async" loading="lazy">
+                <div><b data-text="telegram">@sappern</b><span class="mono" id="orderPreviewTitle" data-i18n="order.preview">Ваше сообщение</span></div>
+              </div>
+              <div class="tgw__chat">
+                <p class="tgw__bubble" id="orderMsg" aria-live="polite"></p>
+              </div>
+            </div>
+            <a class="btn btn--primary btn--lg" id="orderSend" href="https://t.me/sappern" target="_blank" rel="noopener">
+              <svg class="ico" viewBox="0 0 24 24" aria-hidden="true"><path d="M21 4 3 11l6 2 2 6 3-4 5 4Z"/><path d="m9 13 12-9"/></svg>
+              <span data-i18n="order.send">Отправить в Telegram</span>
+            </a>
+            <div class="order__row">
+              <button type="button" class="btn btn--ghost" id="orderCopy">
+                <svg class="ico" viewBox="0 0 24 24" aria-hidden="true"><rect x="8" y="8" width="12" height="12" rx="2"/><path d="M16 8V6a2 2 0 0 0-2-2H6a2 2 0 0 0-2 2v8a2 2 0 0 0 2 2h2"/></svg>
+                <span data-i18n="order.copy">Скопировать текст</span>
+              </button>
+              <button type="button" class="btn btn--quiet" id="orderReset">
+                <svg class="ico" viewBox="0 0 24 24" aria-hidden="true"><path d="M4 12a8 8 0 1 0 2.3-5.6M4 4v4h4"/></svg>
+                <span data-i18n="order.reset">Начать заново</span>
+              </button>
+            </div>
+            <p class="order__help" data-i18n="order.help">Если текст не появился в чате — нажмите «Скопировать» и вставьте его. Фото прикрепите прямо в Telegram.</p>
+          </aside>
+        </div>
       </div>
     </section>
 
@@ -221,7 +367,7 @@
       <div class="wrap tech">
         <div class="tech__text">
           <header class="head head--left reveal">
-            <p class="kicker mono" data-i18n="tech.kicker">Слой 03 — принтер и пластик</p>
+            <p class="kicker mono" data-i18n="tech.kicker">Слой 04 — принтер и пластик</p>
             <h2 class="h2" data-i18n="tech.title">Современный принтер и надёжный пластик</h2>
             <p class="lead" data-i18n="tech.lead">Современный FDM-принтер: деталь растёт из расплавленного пластика тонкими слоями.</p>
           </header>
@@ -273,7 +419,7 @@
     <section class="section" id="faq">
       <div class="wrap faq">
         <header class="head head--left reveal">
-          <p class="kicker mono" data-i18n="faq.kicker">Слой 04 — вопросы</p>
+          <p class="kicker mono" data-i18n="faq.kicker">Слой 05 — вопросы</p>
           <h2 class="h2" data-i18n="faq.title">Частые вопросы</h2>
         </header>
         <div class="faq__list">
@@ -282,6 +428,7 @@
           <details class="reveal"><summary data-i18n="faq.q3">Какие цвета есть?</summary><p data-i18n="faq.a3"></p></details>
           <details class="reveal"><summary data-i18n="faq.q4">Какого размера можно напечатать?</summary><p data-i18n="faq.a4"></p></details>
           <details class="reveal"><summary data-i18n="faq.q5">Есть доставка?</summary><p data-i18n="faq.a5"></p></details>
+          <details class="reveal"><summary data-i18n="faq.q6">У меня есть готовый файл модели. Подойдёт?</summary><p data-i18n="faq.a6"></p></details>
         </div>
       </div>
     </section>
@@ -291,7 +438,7 @@
       <div class="wrap">
         <div class="contact reveal">
           <div class="contact__text">
-            <p class="kicker mono" data-i18n="contact.kicker">Слой 05 — контакты</p>
+            <p class="kicker mono" data-i18n="contact.kicker">Слой 06 — контакты</p>
             <h2 class="h2" data-i18n="contact.title">Расскажите, что напечатать</h2>
             <p data-i18n="contact.text">Быстрее всего — в Telegram: пришлите фото или идею, отвечу и посчитаю цену.</p>
             <a class="btn btn--light btn--lg" data-contact="telegram" href="https://t.me/sappern" target="_blank" rel="noopener">

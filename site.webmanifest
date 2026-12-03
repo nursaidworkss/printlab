@@ -1,0 +1,14 @@
+{
+  "name": "PrintLab 3D — 3D-печать в Ташкенте",
+  "short_name": "PrintLab 3D",
+  "description": "3D-печать на заказ в Ташкенте: фиджеты, фигурки, подарки и детали.",
+  "start_url": "/",
+  "display": "standalone",
+  "background_color": "#F3F5F9",
+  "theme_color": "#0A1128",
+  "lang": "ru",
+  "icons": [
+    { "src": "/assets/brand/icon-192.png", "sizes": "192x192", "type": "image/png" },
+    { "src": "/assets/brand/icon-512.png", "sizes": "512x512", "type": "image/png", "purpose": "any maskable" }
+  ]
+}

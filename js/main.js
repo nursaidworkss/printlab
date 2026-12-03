@@ -4,15 +4,18 @@
 import { contacts, colors } from "./config.js";
 import { dict } from "./i18n.js";
 import { createModelViewer } from "./model3d.js";
+import { createOrder } from "./order.js";
 
 const $ = (s, r = document) => r.querySelector(s);
 const $$ = (s, r = document) => [...r.querySelectorAll(s)];
 const reduced = matchMedia("(prefers-reduced-motion: reduce)").matches;
 
 /* ---------- Язык ---------- */
-// сохранённый выбор → язык браузера (узбекский) → русский по умолчанию
+// ссылка ?lang=uz → сохранённый выбор → язык браузера (узбекский) → русский по умолчанию
 const browserLang = (navigator.language || "").toLowerCase().startsWith("uz") ? "uz" : "ru";
-let lang = localStorage.getItem("printlab_lang") || browserLang;
+const urlLang = new URLSearchParams(location.search).get("lang");
+const savedLang = (() => { try { return localStorage.getItem("printlab_lang"); } catch { return null; } })();
+let lang = ["ru", "uz"].includes(urlLang) ? urlLang : savedLang || browserLang;
 const t = (key) => (dict[lang] && dict[lang][key]) || dict.ru[key] || key;
 
 function applyLang() {
@@ -20,14 +23,16 @@ function applyLang() {
   document.title = t("meta.title");
   $$("[data-i18n]").forEach((el) => { el.textContent = t(el.dataset.i18n); });
   $$("[data-i18n-aria]").forEach((el) => el.setAttribute("aria-label", t(el.dataset.i18nAria)));
+  $$("[data-i18n-ph]").forEach((el) => el.setAttribute("placeholder", t(el.dataset.i18nPh)));
   $$(".lang button").forEach((b) => b.setAttribute("aria-pressed", String(b.dataset.lang === lang)));
   $("#city").textContent = contacts.city[lang];
   renderSwatches();
   updateLinks();
+  order.render();
 }
 $$(".lang button").forEach((b) => b.addEventListener("click", () => {
   lang = b.dataset.lang;
-  localStorage.setItem("printlab_lang", lang);
+  try { localStorage.setItem("printlab_lang", lang); } catch { /* приватный режим */ }
   applyLang();
 }));
 
@@ -85,10 +90,14 @@ function renderSwatches() {
 
 // «Хочу такую» — открывает Telegram с готовым текстом заказа
 function updateOrderLink() {
-  const text = t("msg.model").replace("{shape}", t("shape." + state.shape).toLowerCase()).replace("{color}", state.color[lang]);
+  const name = t("shape." + state.shape), shape = name[0].toLowerCase() + name.slice(1); // «Кубик D12» → «кубик D12»
+  const text = t("msg.model").replace("{shape}", shape).replace("{color}", state.color[lang]);
   $("#orderModel").href = tgLink(text);
 }
 $("#replay").addEventListener("click", () => viewer.replay());
+
+/* ---------- Конструктор заказа ---------- */
+const order = createOrder({ root: $("#orderRoot"), colors, t, getLang: () => lang, tgLink });
 
 /* ---------- Навигация ---------- */
 const header = $(".header");
@@ -107,15 +116,17 @@ addEventListener("keydown", (e) => e.key === "Escape" && setMenu(false));
 matchMedia("(min-width: 900px)").addEventListener("change", (e) => e.matches && setMenu(false));
 
 /* ---------- Нижняя панель на телефоне: после первого экрана, кроме блока контактов ---------- */
-const bar = $("#bar"), barState = { past: false, end: false };
+const bar = $("#bar"), barState = { past: false, end: false, order: false };
 const updBar = () => {
-  const show = barState.past && !barState.end;
+  // в конструкторе заказа своя кнопка «Отправить» — панель там не нужна
+  const show = barState.past && !barState.end && !barState.order;
   bar.classList.toggle("is-shown", show);
   bar.setAttribute("aria-hidden", String(!show));
   $$("a", bar).forEach((a) => (a.tabIndex = show ? 0 : -1));
 };
 new IntersectionObserver(([e]) => { barState.past = !e.isIntersecting && e.boundingClientRect.top < 0; updBar(); }, { rootMargin: "0px 0px -30% 0px" }).observe($(".hero"));
 new IntersectionObserver(([e]) => { barState.end = e.isIntersecting; updBar(); }).observe($("#contacts"));
+new IntersectionObserver(([e]) => { barState.order = e.isIntersecting; updBar(); }, { rootMargin: "-20% 0px -20% 0px" }).observe($("#orderRoot"));
 
 /* ---------- Появление блоков ---------- */
 if (!reduced) {

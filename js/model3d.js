@@ -97,6 +97,24 @@ function icosahedron() {
   return finalize(orientConvex(f.map((i) => i.map((k) => v[k]))));
 }
 
+// додекаэдр (кубик D12) строим из икосаэдра: это «двойственные» тела.
+// Вершины D12 — центры граней икосаэдра, а каждая вершина икосаэдра
+// даёт одну пятиугольную грань из пяти соседних центров.
+function dodecahedron() {
+  const t = (1 + Math.sqrt(5)) / 2;
+  const iv = [[-1, t, 0], [1, t, 0], [-1, -t, 0], [1, -t, 0], [0, -1, t], [0, 1, t], [0, -1, -t], [0, 1, -t], [t, 0, -1], [t, 0, 1], [-t, 0, -1], [-t, 0, 1]];
+  const iface = [[0, 11, 5], [0, 5, 1], [0, 1, 7], [0, 7, 10], [0, 10, 11], [1, 5, 9], [5, 11, 4], [11, 10, 2], [10, 7, 6], [7, 1, 8], [3, 9, 4], [3, 4, 2], [3, 2, 6], [3, 6, 8], [3, 8, 9], [4, 9, 5], [2, 4, 11], [6, 2, 10], [8, 6, 7], [9, 8, 1]];
+  let v = iface.map((f) => f.reduce((a, i) => [a[0] + iv[i][0] / 3, a[1] + iv[i][1] / 3, a[2] + iv[i][2] / 3], [0, 0, 0]));
+  const f = iv.map((axis, i) => {
+    const ring = iface.map((fc, j) => (fc.includes(i) ? j : -1)).filter((j) => j >= 0);
+    // упорядочиваем пять центров по кругу вокруг оси вершины
+    const a = norm(axis), ref = norm(sub(v[ring[0]], a.map((x) => x * dot(v[ring[0]], a)))), b = cross(a, ref);
+    return ring.sort((p, q) => Math.atan2(dot(v[p], b), dot(v[p], ref)) - Math.atan2(dot(v[q], b), dot(v[q], ref)));
+  });
+  v = restOnFace(v, f);
+  return finalize(orientConvex(f.map((i) => i.map((k) => v[k]))), true, null, 1.75);
+}
+
 function octahedron() {
   let v = [[1, 0, 0], [-1, 0, 0], [0, 1, 0], [0, -1, 0], [0, 0, 1], [0, 0, -1]];
   const f = [[0, 2, 4], [4, 2, 1], [1, 2, 5], [5, 2, 0], [4, 3, 0], [1, 3, 4], [5, 3, 1], [0, 3, 5]];
@@ -124,7 +142,7 @@ function stepPyramid() {
   });
 }
 
-const MODELS = { ico: icosahedron, octa: octahedron, pyramid: stepPyramid };
+const MODELS = { ico: icosahedron, octa: octahedron, pyramid: stepPyramid, dodeca: dodecahedron };
 
 /* ---------- Цвет ---------- */
 const hexToRgb = (h) => [1, 3, 5].map((i) => parseInt(h.slice(i, i + 2), 16));
@@ -302,6 +320,15 @@ export function createModelViewer(canvas, { onLayer, reduced = false } = {}) {
   const stop = () => { dragging = false; };
   canvas.addEventListener("pointerup", stop);
   canvas.addEventListener("pointercancel", stop);
+
+  // с клавиатуры: ← → вращают модель (когда фокус на ней)
+  canvas.addEventListener("keydown", (e) => {
+    if (e.key !== "ArrowLeft" && e.key !== "ArrowRight") return;
+    e.preventDefault();
+    const dir = e.key === "ArrowLeft" ? -1 : 1;
+    angle += dir * 0.18; vel = dir * 0.0015;
+    if (!running) frame(performance.now());
+  });
 
   // не тратим батарею, когда модель не видна
   new IntersectionObserver(([e]) => {
