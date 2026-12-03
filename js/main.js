@@ -1,0 +1,129 @@
+/* =========================================================
+   PrintLab 3D — логика страницы
+   ========================================================= */
+import { contacts, colors } from "./config.js";
+import { dict } from "./i18n.js";
+import { createModelViewer } from "./model3d.js";
+
+const $ = (s, r = document) => r.querySelector(s);
+const $$ = (s, r = document) => [...r.querySelectorAll(s)];
+const reduced = matchMedia("(prefers-reduced-motion: reduce)").matches;
+
+/* ---------- Язык ---------- */
+// сохранённый выбор → язык браузера (узбекский) → русский по умолчанию
+const browserLang = (navigator.language || "").toLowerCase().startsWith("uz") ? "uz" : "ru";
+let lang = localStorage.getItem("printlab_lang") || browserLang;
+const t = (key) => (dict[lang] && dict[lang][key]) || dict.ru[key] || key;
+
+function applyLang() {
+  document.documentElement.lang = lang;
+  document.title = t("meta.title");
+  $$("[data-i18n]").forEach((el) => { el.textContent = t(el.dataset.i18n); });
+  $$("[data-i18n-aria]").forEach((el) => el.setAttribute("aria-label", t(el.dataset.i18nAria)));
+  $$(".lang button").forEach((b) => b.setAttribute("aria-pressed", String(b.dataset.lang === lang)));
+  $("#city").textContent = contacts.city[lang];
+  renderSwatches();
+  updateLinks();
+}
+$$(".lang button").forEach((b) => b.addEventListener("click", () => {
+  lang = b.dataset.lang;
+  localStorage.setItem("printlab_lang", lang);
+  applyLang();
+}));
+
+/* ---------- Контакты из config.js ---------- */
+const tgLink = (text) => `https://t.me/${contacts.telegramUser}${text ? "?text=" + encodeURIComponent(text) : ""}`;
+
+function updateLinks() {
+  $$('[data-contact="telegram"]').forEach((a) => (a.href = tgLink(t("msg.hello"))));
+  $$('[data-contact="phone"]').forEach((a) => (a.href = `tel:${contacts.phone}`));
+  $$('[data-contact="channel"]').forEach((a) => (a.href = `https://t.me/${contacts.telegramChannel}`));
+  $$('[data-contact="instagram"]').forEach((a) => (a.href = `https://instagram.com/${contacts.instagram}`));
+  $$('[data-text="phone"]').forEach((el) => (el.textContent = contacts.phoneText));
+  $$('[data-text="telegram"]').forEach((el) => (el.textContent = "@" + contacts.telegramUser));
+  $$('[data-text="channel"]').forEach((el) => (el.textContent = "@" + contacts.telegramChannel));
+  $$('[data-text="instagram"]').forEach((el) => (el.textContent = "@" + contacts.instagram));
+  updateOrderLink();
+}
+// пока нет Instagram или телефона — их кнопки скрыты, а не ведут «в никуда»
+if (!contacts.instagram) $$('[data-needs="instagram"]').forEach((el) => (el.hidden = true));
+if (!contacts.phone) $$('[data-needs="phone"]').forEach((el) => (el.hidden = true));
+
+/* ---------- 3D-модель ---------- */
+const state = { shape: "ico", color: colors[0] };
+const layerEl = $("#layerNum"), statusEl = $("#layerStatus");
+const viewer = createModelViewer($("#model"), {
+  reduced,
+  onLayer: (n, total, done) => {
+    layerEl.textContent = `${String(n).padStart(2, "0")} / ${total}`;
+    statusEl.textContent = done ? t("viewer.done") : t("viewer.layer");
+    statusEl.classList.toggle("is-done", done);
+  },
+});
+
+$$("[data-shape]").forEach((b) => b.addEventListener("click", () => {
+  state.shape = b.dataset.shape;
+  $$("[data-shape]").forEach((x) => x.setAttribute("aria-pressed", String(x === b)));
+  viewer.setShape(state.shape);
+  updateOrderLink();
+}));
+
+function renderSwatches() {
+  const box = $("#swatches");
+  box.innerHTML = colors.map((c) => `
+    <button type="button" class="swatch" style="--c:${c.hex}" data-color="${c.id}"
+      aria-pressed="${c.id === state.color.id}" aria-label="${c[lang]}" title="${c[lang]}"></button>`).join("");
+  $("#colorName").textContent = state.color[lang];
+  $$(".swatch", box).forEach((b) => b.addEventListener("click", () => {
+    state.color = colors.find((c) => c.id === b.dataset.color);
+    $$(".swatch", box).forEach((x) => x.setAttribute("aria-pressed", String(x === b)));
+    $("#colorName").textContent = state.color[lang];
+    viewer.setColor(state.color.hex);
+    updateOrderLink();
+  }));
+}
+
+// «Хочу такую» — открывает Telegram с готовым текстом заказа
+function updateOrderLink() {
+  const text = t("msg.model").replace("{shape}", t("shape." + state.shape).toLowerCase()).replace("{color}", state.color[lang]);
+  $("#orderModel").href = tgLink(text);
+}
+$("#replay").addEventListener("click", () => viewer.replay());
+
+/* ---------- Навигация ---------- */
+const header = $(".header");
+const onScroll = () => header.classList.toggle("is-scrolled", scrollY > 20);
+onScroll(); addEventListener("scroll", onScroll, { passive: true });
+
+const burger = $("#burger"), menu = $("#menu");
+const setMenu = (open) => {
+  burger.setAttribute("aria-expanded", String(open));
+  menu.classList.toggle("is-open", open);
+  document.body.classList.toggle("is-locked", open);
+};
+burger.addEventListener("click", () => setMenu(burger.getAttribute("aria-expanded") !== "true"));
+$$("a", menu).forEach((a) => a.addEventListener("click", () => setMenu(false)));
+addEventListener("keydown", (e) => e.key === "Escape" && setMenu(false));
+matchMedia("(min-width: 900px)").addEventListener("change", (e) => e.matches && setMenu(false));
+
+/* ---------- Нижняя панель на телефоне: после первого экрана, кроме блока контактов ---------- */
+const bar = $("#bar"), barState = { past: false, end: false };
+const updBar = () => {
+  const show = barState.past && !barState.end;
+  bar.classList.toggle("is-shown", show);
+  bar.setAttribute("aria-hidden", String(!show));
+  $$("a", bar).forEach((a) => (a.tabIndex = show ? 0 : -1));
+};
+new IntersectionObserver(([e]) => { barState.past = !e.isIntersecting && e.boundingClientRect.top < 0; updBar(); }, { rootMargin: "0px 0px -30% 0px" }).observe($(".hero"));
+new IntersectionObserver(([e]) => { barState.end = e.isIntersecting; updBar(); }).observe($("#contacts"));
+
+/* ---------- Появление блоков ---------- */
+if (!reduced) {
+  const io = new IntersectionObserver((es) => es.forEach((e) => { if (e.isIntersecting) { e.target.classList.add("is-in"); io.unobserve(e.target); } }), { rootMargin: "0px 0px -8% 0px" });
+  $$(".reveal").forEach((el) => io.observe(el));
+} else {
+  $$(".reveal").forEach((el) => el.classList.add("is-in"));
+}
+
+$("#year").textContent = new Date().getFullYear();
+applyLang();

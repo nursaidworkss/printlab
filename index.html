@@ -1,0 +1,318 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <title>PrintLab 3D — 3D-печать на заказ в Ташкенте</title>
+  <meta name="description" content="3D-печать на заказ в Ташкенте: фиджеты, многогранники, фигурки, подарки и детали. Печать по фото или идее, доставка по Ташкенту. Заказ в Telegram.">
+  <meta name="theme-color" content="#F3F5F9">
+  <link rel="icon" href="assets/brand/favicon.svg" type="image/svg+xml">
+
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Onest:wght@400;500;600;700&family=JetBrains+Mono:wght@500&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="css/style.css">
+  <script src="js/main.js" type="module"></script>
+</head>
+<body>
+  <a class="skip" href="#main">К содержанию</a>
+
+  <!-- ===== Шапка ===== -->
+  <header class="header">
+    <div class="wrap header__inner">
+      <a class="logo" href="#top" aria-label="PrintLab 3D — на главную">
+        <svg class="logo__mark" viewBox="0 0 40 40" aria-hidden="true">
+          <defs><linearGradient id="lg" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#19C2E6"/><stop offset="1" stop-color="#1F45FF"/></linearGradient></defs>
+          <path d="M20 3 35 11.5v17L20 37 5 28.5v-17Z" fill="url(#lg)"/>
+          <path d="M20 3 12 17h16Zm-8 14L5 28.5 20 37l-8-20Zm16 0 7 11.5L20 37l8-20ZM12 17h16l-8 20Z" fill="#fff" opacity=".22"/>
+          <path d="M20 3 12 17 5 11.5M20 3l8 14 7-5.5M12 17h16M12 17 5 28.5M28 17l7 11.5M12 17l8 20 8-20" fill="none" stroke="#fff" stroke-width="1.1" stroke-linejoin="round" opacity=".75"/>
+        </svg>
+        <span>PrintLab<b>3D</b></span>
+      </a>
+
+      <nav class="menu" id="menu" aria-label="Разделы">
+        <a href="#what" data-i18n="nav.what">Что печатаем</a>
+        <a href="#how" data-i18n="nav.how">Как заказать</a>
+        <a href="#tech" data-i18n="nav.tech">Принтер</a>
+        <a href="#faq" data-i18n="nav.faq">Вопросы</a>
+        <a href="#contacts" data-i18n="nav.contacts">Контакты</a>
+      </nav>
+
+      <div class="header__end">
+        <div class="lang" role="group" aria-label="Язык / Til">
+          <button type="button" data-lang="ru" aria-pressed="true">RU</button>
+          <button type="button" data-lang="uz" aria-pressed="false">UZ</button>
+        </div>
+        <a class="btn btn--primary btn--sm header__cta" data-contact="telegram" href="https://t.me/sappern" target="_blank" rel="noopener">
+          <svg class="ico" viewBox="0 0 24 24" aria-hidden="true"><path d="M21 4 3 11l6 2 2 6 3-4 5 4Z"/><path d="m9 13 12-9"/></svg>
+          <span data-i18n="cta.order">Заказать</span>
+        </a>
+        <button class="burger" id="burger" type="button" aria-expanded="false" aria-controls="menu" aria-label="Меню"><span></span><span></span></button>
+      </div>
+    </div>
+  </header>
+
+  <main id="main">
+    <!-- ===== Первый экран ===== -->
+    <section class="hero" id="top">
+      <div class="wrap hero__grid">
+        <div class="hero__text">
+          <p class="chip"><span class="chip__dot"></span><span data-i18n="hero.chip">3D-печать на заказ · Ташкент</span></p>
+          <h1 class="hero__title">
+            <span data-i18n="hero.title1">Напечатаем</span>
+            <span data-i18n="hero.title2">вашу идею —</span>
+            <span class="hero__accent" data-i18n="hero.title3">слой за слоем</span>
+          </h1>
+          <p class="hero__lead" data-i18n="hero.text">Фиджеты, многогранники, фигурки, подарки и детали. Пришлите фото, рисунок или идею — посчитаю цену и напечатаю.</p>
+          <div class="hero__actions">
+            <a class="btn btn--primary btn--lg" data-contact="telegram" href="https://t.me/sappern" target="_blank" rel="noopener">
+              <svg class="ico" viewBox="0 0 24 24" aria-hidden="true"><path d="M21 4 3 11l6 2 2 6 3-4 5 4Z"/><path d="m9 13 12-9"/></svg>
+              <span data-i18n="cta.telegram">Написать в Telegram</span>
+            </a>
+            <a class="btn btn--ghost btn--lg" data-contact="phone" data-needs="phone" href="tel:+998934767885">
+              <svg class="ico" viewBox="0 0 24 24" aria-hidden="true"><path d="M5 4h4l2 5-2.5 1.5a11 11 0 0 0 5 5L15 13l5 2v4a2 2 0 0 1-2 2A16 16 0 0 1 3 6a2 2 0 0 1 2-2"/></svg>
+              <span data-i18n="cta.call">Позвонить</span>
+            </a>
+          </div>
+        </div>
+
+        <!-- Живая 3D-модель: «печатается» слоями, вращается, меняет форму и цвет -->
+        <div class="viewer">
+          <div class="viewer__top">
+            <span class="mono" data-i18n="viewer.label">Живая модель</span>
+            <span class="viewer__status mono"><i></i><span id="layerStatus">Слой</span> <b id="layerNum">01 / 60</b></span>
+          </div>
+          <canvas class="viewer__canvas" id="model" role="img" aria-label="3D-модель многогранника, которая печатается слой за слоем" data-i18n-aria="viewer.hint"></canvas>
+          <p class="viewer__hint mono" data-i18n="viewer.hint">Крутите модель мышью или пальцем</p>
+
+          <div class="viewer__controls">
+            <div class="ctrl">
+              <span class="ctrl__label mono" data-i18n="viewer.shape">Форма</span>
+              <div class="seg" role="group" aria-label="Форма">
+                <button type="button" data-shape="ico" aria-pressed="true" data-i18n="shape.ico">Икосаэдр</button>
+                <button type="button" data-shape="octa" aria-pressed="false" data-i18n="shape.octa">Октаэдр</button>
+                <button type="button" data-shape="pyramid" aria-pressed="false" data-i18n="shape.pyramid">Пирамидка</button>
+              </div>
+            </div>
+            <div class="ctrl">
+              <span class="ctrl__label mono"><span data-i18n="viewer.color">Цвет пластика</span>: <b id="colorName">синий</b></span>
+              <div class="swatches" id="swatches" role="group" aria-label="Цвет"></div>
+            </div>
+            <div class="viewer__btns">
+              <a class="btn btn--primary" id="orderModel" href="https://t.me/sappern" target="_blank" rel="noopener">
+                <svg class="ico" viewBox="0 0 24 24" aria-hidden="true"><path d="M21 4 3 11l6 2 2 6 3-4 5 4Z"/><path d="m9 13 12-9"/></svg>
+                <span data-i18n="viewer.order">Хочу такую</span>
+              </a>
+              <button type="button" class="btn btn--quiet" id="replay">
+                <svg class="ico" viewBox="0 0 24 24" aria-hidden="true"><path d="M4 12a8 8 0 1 0 2.3-5.6M4 4v4h4"/></svg>
+                <span data-i18n="viewer.replay">Напечатать заново</span>
+              </button>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <!-- Факты -->
+      <ul class="wrap facts">
+        <li><b data-i18n="fact.size">до 26 × 26 × 25 см</b><span data-i18n="fact.sizeLabel">размер детали за раз</span></li>
+        <li><b data-i18n="fact.mat">PLA · PETG · TPU</b><span data-i18n="fact.matLabel">пластик на выбор</span></li>
+        <li><b data-i18n="fact.delivery">Доставка</b><span data-i18n="fact.deliveryLabel">по Ташкенту</span></li>
+        <li><b data-i18n="fact.price">Расчёт бесплатно</b><span data-i18n="fact.priceLabel">напишите — посчитаю</span></li>
+      </ul>
+    </section>
+
+    <!-- ===== Что печатаем ===== -->
+    <section class="section" id="what">
+      <div class="wrap">
+        <header class="head reveal">
+          <p class="kicker mono" data-i18n="what.kicker">Слой 01 — что печатаем</p>
+          <h2 class="h2" data-i18n="what.title">От игрушки до запчасти</h2>
+          <p class="lead" data-i18n="what.lead">Если это помещается в 26 сантиметров и не боится высокой температуры — скорее всего, это можно напечатать.</p>
+        </header>
+
+        <div class="cards">
+          <article class="card card--hero reveal">
+            <div class="card__img"><img src="assets/img/product-35000.jpg" width="600" height="800" alt="Синяя ступенчатая пирамидка-фиджет, напечатанная на 3D-принтере, в руке" loading="lazy" decoding="async"></div>
+            <div class="card__body">
+              <span class="tag tag--own mono" data-i18n="what.fidgetPrice">Наша работа · 35 000 сум</span>
+              <h3 data-i18n="what.fidget">Фиджеты</h3>
+              <p data-i18n="what.fidgetText">Пирамидки, спиннеры, «бесконечные кубики» — приятно крутить в руках.</p>
+            </div>
+          </article>
+
+          <article class="card reveal">
+            <div class="card__img"><img src="assets/img/geometry-800.webp" srcset="assets/img/geometry-800.webp 800w, assets/img/geometry-1400.webp 1400w" sizes="(max-width: 700px) 100vw, 30vw" width="800" height="1423" alt="Геометрический решётчатый объект на столе 3D-принтера" style="object-position: 50% 88%" loading="lazy" decoding="async"></div>
+            <div class="card__body">
+              <span class="tag mono" data-i18n="what.stock">Иллюстрация</span>
+              <h3 data-i18n="what.poly">Многогранники</h3>
+              <p data-i18n="what.polyText">Кубики для настольных игр, геометрические фигуры, декор для стола.</p>
+            </div>
+          </article>
+
+          <article class="card reveal">
+            <div class="card__img"><img src="assets/img/decor-800.webp" srcset="assets/img/decor-800.webp 800w, assets/img/decor-1400.webp 1400w" sizes="(max-width: 700px) 100vw, 30vw" width="800" height="1183" alt="3D-принтер с синей подсветкой печатает вазу" loading="lazy" decoding="async"></div>
+            <div class="card__body">
+              <span class="tag mono" data-i18n="what.stock">Иллюстрация</span>
+              <h3 data-i18n="what.gift">Подарки и декор</h3>
+              <p data-i18n="what.giftText">Вазы, подставки, брелоки, именные сувениры к празднику.</p>
+            </div>
+          </article>
+
+          <article class="card reveal">
+            <div class="card__img"><img src="assets/img/parts-800.webp" srcset="assets/img/parts-800.webp 800w, assets/img/parts-1400.webp 1400w" sizes="(max-width: 700px) 100vw, 30vw" width="800" height="533" alt="Напечатанный механизм из белых и оранжевых шестерёнок" loading="lazy" decoding="async"></div>
+            <div class="card__body">
+              <span class="tag mono" data-i18n="what.stock">Иллюстрация</span>
+              <h3 data-i18n="what.parts">Детали и запчасти</h3>
+              <p data-i18n="what.partsText">Шестерёнки, крепления, заглушки, держатели — замена сломанной пластиковой детали.</p>
+            </div>
+          </article>
+
+          <article class="card card--idea reveal">
+            <div class="idea">
+              <div class="idea__step"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="3" y="6" width="18" height="13" rx="2"/><circle cx="12" cy="12.5" r="3.5"/><path d="M8 6l1.5-2h5L16 6"/></svg></div>
+              <span class="idea__arrow" aria-hidden="true">→</span>
+              <div class="idea__step"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3 20 7.5v9L12 21l-8-4.5v-9Z"/><path d="M12 12 20 7.5M12 12 4 7.5M12 12v9"/></svg></div>
+              <span class="idea__arrow" aria-hidden="true">→</span>
+              <div class="idea__step"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 20h16M6 20V9h12v11M9 9V5h6v4M12 13v3"/></svg></div>
+            </div>
+            <div class="card__body">
+              <h3 data-i18n="what.idea">По вашей идее</h3>
+              <p data-i18n="what.ideaText">Пришлите фото, рисунок или размеры — подберу или сделаю модель.</p>
+              <a class="link" data-contact="telegram" href="https://t.me/sappern" target="_blank" rel="noopener"><span data-i18n="cta.telegram">Написать в Telegram</span> →</a>
+            </div>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <!-- ===== Как заказать ===== -->
+    <section class="section section--alt" id="how">
+      <div class="wrap">
+        <header class="head reveal">
+          <p class="kicker mono" data-i18n="how.kicker">Слой 02 — как заказать</p>
+          <h2 class="h2" data-i18n="how.title">Четыре шага до готовой детали</h2>
+        </header>
+        <ol class="steps">
+          <li class="reveal"><span class="steps__n mono">01</span><h3 data-i18n="how.s1">Напишите</h3><p data-i18n="how.s1Text">В Telegram или по телефону. Пришлите фото, рисунок или ссылку на модель.</p></li>
+          <li class="reveal"><span class="steps__n mono">02</span><h3 data-i18n="how.s2">Узнайте цену</h3><p data-i18n="how.s2Text">Посчитаю стоимость: она зависит от размера, сложности и пластика. Это бесплатно.</p></li>
+          <li class="reveal"><span class="steps__n mono">03</span><h3 data-i18n="how.s3">Печать</h3><p data-i18n="how.s3Text">Печатаю на 3D-принтере слой за слоем. Могу прислать фото процесса.</p></li>
+          <li class="reveal"><span class="steps__n mono">04</span><h3 data-i18n="how.s4">Получите</h3><p data-i18n="how.s4Text">Доставка по Ташкенту. Условия обсудим в переписке.</p></li>
+        </ol>
+      </div>
+    </section>
+
+    <!-- ===== Принтер и пластик ===== -->
+    <section class="section" id="tech">
+      <div class="wrap tech">
+        <div class="tech__text">
+          <header class="head head--left reveal">
+            <p class="kicker mono" data-i18n="tech.kicker">Слой 03 — принтер и пластик</p>
+            <h2 class="h2" data-i18n="tech.title">Печатаем на Creality SPARKX i7</h2>
+            <p class="lead" data-i18n="tech.lead">Современный FDM-принтер: деталь растёт из расплавленного пластика тонкими слоями.</p>
+          </header>
+          <div class="volume reveal">
+            <!-- Рабочая область принтера в масштабе -->
+            <svg viewBox="0 0 220 200" aria-hidden="true">
+              <path d="M40 70 110 40l70 30v90l-70 30-70-30Z" fill="none" stroke="#1F45FF" stroke-width="1.5"/>
+              <path d="M40 70l70 30 70-30M110 100v90" fill="none" stroke="#1F45FF" stroke-width="1.5"/>
+              <path d="M40 160l70-30 70 30M110 40v90" fill="none" stroke="#1F45FF" stroke-width="1" stroke-dasharray="3 4" opacity=".5"/>
+              <text x="62" y="196" font-family="JetBrains Mono, monospace" font-size="11" fill="#4A5468">26</text>
+              <text x="146" y="196" font-family="JetBrains Mono, monospace" font-size="11" fill="#4A5468">26</text>
+              <text x="188" y="120" font-family="JetBrains Mono, monospace" font-size="11" fill="#4A5468">25</text>
+            </svg>
+            <div>
+              <h3 data-i18n="tech.area">Рабочая область</h3>
+              <p data-i18n="tech.areaText">Деталь до 26 × 26 × 25 см за одну печать. Больше — можно напечатать частями и соединить.</p>
+            </div>
+          </div>
+        </div>
+
+        <div class="materials">
+          <div class="materials__img reveal"><img src="assets/img/materials-800.webp" srcset="assets/img/materials-800.webp 800w, assets/img/materials-1400.webp 1400w" sizes="(max-width: 900px) 100vw, 45vw" width="800" height="534" alt="Катушки пластика для 3D-печати разных цветов" loading="lazy" decoding="async"><span class="tag tag--on mono" data-i18n="what.stock">Иллюстрация</span></div>
+          <ul class="mat">
+            <li class="reveal"><b class="mat__name" data-i18n="tech.pla">PLA</b><p data-i18n="tech.plaText">Для декора, игрушек и фигурок. Много цветов, аккуратная поверхность.</p></li>
+            <li class="reveal"><b class="mat__name" data-i18n="tech.petg">PETG</b><p data-i18n="tech.petgText">Прочнее и устойчивее к нагреву — для деталей и креплений.</p></li>
+            <li class="reveal"><b class="mat__name" data-i18n="tech.tpu">TPU</b><p data-i18n="tech.tpuText">Гибкий, как резина: прокладки, чехлы, мягкие детали.</p></li>
+          </ul>
+        </div>
+      </div>
+    </section>
+
+    <!-- ===== Цены ===== -->
+    <section class="price">
+      <div class="wrap price__inner reveal">
+        <div>
+          <p class="kicker mono" data-i18n="price.kicker">Цены</p>
+          <h2 class="h2" data-i18n="price.title">Цена зависит от размера и сложности</h2>
+          <p data-i18n="price.text">Готового прайса нет — каждая деталь разная. Напишите, что нужно, и я бесплатно посчитаю стоимость.</p>
+          <p class="price__example" data-i18n="price.example">Например: фиджет-пирамидка с фото выше — 35 000 сум.</p>
+        </div>
+        <a class="btn btn--light btn--lg" data-contact="telegram" href="https://t.me/sappern" target="_blank" rel="noopener">
+          <svg class="ico" viewBox="0 0 24 24" aria-hidden="true"><path d="M21 4 3 11l6 2 2 6 3-4 5 4Z"/><path d="m9 13 12-9"/></svg>
+          <span data-i18n="cta.telegram">Написать в Telegram</span>
+        </a>
+      </div>
+    </section>
+
+    <!-- ===== Вопросы ===== -->
+    <section class="section" id="faq">
+      <div class="wrap faq">
+        <header class="head head--left reveal">
+          <p class="kicker mono" data-i18n="faq.kicker">Слой 04 — вопросы</p>
+          <h2 class="h2" data-i18n="faq.title">Частые вопросы</h2>
+        </header>
+        <div class="faq__list">
+          <details class="reveal" open><summary data-i18n="faq.q1">Можно напечатать по фотографии?</summary><p data-i18n="faq.a1">Да.</p></details>
+          <details class="reveal"><summary data-i18n="faq.q2">Сколько ждать?</summary><p data-i18n="faq.a2"></p></details>
+          <details class="reveal"><summary data-i18n="faq.q3">Какие цвета есть?</summary><p data-i18n="faq.a3"></p></details>
+          <details class="reveal"><summary data-i18n="faq.q4">Какого размера можно напечатать?</summary><p data-i18n="faq.a4"></p></details>
+          <details class="reveal"><summary data-i18n="faq.q5">Есть доставка?</summary><p data-i18n="faq.a5"></p></details>
+        </div>
+      </div>
+    </section>
+
+    <!-- ===== Контакты ===== -->
+    <section class="section" id="contacts">
+      <div class="wrap">
+        <div class="contact reveal">
+          <div class="contact__text">
+            <p class="kicker mono" data-i18n="contact.kicker">Слой 05 — контакты</p>
+            <h2 class="h2" data-i18n="contact.title">Расскажите, что напечатать</h2>
+            <p data-i18n="contact.text">Быстрее всего — в Telegram: пришлите фото или идею, отвечу и посчитаю цену.</p>
+            <a class="btn btn--light btn--lg" data-contact="telegram" href="https://t.me/sappern" target="_blank" rel="noopener">
+              <svg class="ico" viewBox="0 0 24 24" aria-hidden="true"><path d="M21 4 3 11l6 2 2 6 3-4 5 4Z"/><path d="m9 13 12-9"/></svg>
+              <span data-i18n="cta.telegram">Написать в Telegram</span>
+            </a>
+          </div>
+          <ul class="contact__list">
+            <li><span class="mono" data-i18n="contact.tgLabel">Заказы в Telegram</span><a data-contact="telegram" data-text="telegram" href="https://t.me/sappern" target="_blank" rel="noopener">@sappern</a></li>
+            <li data-needs="phone"><span class="mono" data-i18n="contact.phoneLabel">Телефон</span><a data-contact="phone" data-text="phone" href="tel:+998934767885">+998 93 476 78 85</a></li>
+            <li><span class="mono" data-i18n="contact.channelLabel">Канал с работами</span><a data-contact="channel" data-text="channel" href="https://t.me/pechat3d11" target="_blank" rel="noopener">@pechat3d11</a></li>
+            <li data-needs="instagram"><span class="mono" data-i18n="contact.instaLabel">Instagram</span><a data-contact="instagram" data-text="instagram" href="#" target="_blank" rel="noopener"></a></li>
+            <li><span class="mono" data-i18n="contact.cityLabel">Город</span><b id="city">Ташкент</b></li>
+          </ul>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer class="footer">
+    <div class="wrap footer__inner">
+      <span>© <span id="year">2026</span> PrintLab 3D</span>
+      <span data-i18n="footer.credits">Иллюстративные фото — Pexels. Фото фиджета — наша работа.</span>
+    </div>
+  </footer>
+
+  <!-- Нижняя панель на телефоне -->
+  <div class="bar" id="bar" aria-hidden="true">
+    <a class="btn btn--primary" data-contact="telegram" href="https://t.me/sappern" target="_blank" rel="noopener" tabindex="-1">
+      <svg class="ico" viewBox="0 0 24 24" aria-hidden="true"><path d="M21 4 3 11l6 2 2 6 3-4 5 4Z"/><path d="m9 13 12-9"/></svg>
+      <span>Telegram</span>
+    </a>
+    <a class="btn btn--ghost" data-contact="phone" data-needs="phone" href="tel:+998934767885" tabindex="-1" aria-label="Позвонить" data-i18n-aria="cta.call">
+      <svg class="ico" viewBox="0 0 24 24" aria-hidden="true"><path d="M5 4h4l2 5-2.5 1.5a11 11 0 0 0 5 5L15 13l5 2v4a2 2 0 0 1-2 2A16 16 0 0 1 3 6a2 2 0 0 1 2-2"/></svg>
+      <span data-i18n="cta.call">Позвонить</span>
+    </a>
+  </div>
+</body>
+</html>
