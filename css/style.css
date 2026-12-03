@@ -159,8 +159,9 @@ ol, ul { list-style: none; }
 .lead { margin-top: 16px; font-size: 18px; color: var(--muted); }
 
 /* Появление */
-.reveal { opacity: 0; transform: translateY(24px); transition: opacity .8s var(--ease), transform .8s var(--ease); }
-.reveal.is-in { opacity: 1; transform: none; }
+/* прячем только когда JS работает (класс .js ставит скрипт в <head>) — иначе контент виден сразу */
+.js .reveal { opacity: 0; transform: translateY(24px); transition: opacity .8s var(--ease), transform .8s var(--ease); }
+.js .reveal.is-in { opacity: 1; transform: none; }
 
 /* ---------- Что печатаем ---------- */
 .cards { display: grid; grid-template-columns: repeat(6, 1fr); gap: 18px; }
@@ -412,5 +413,5 @@ ol, ul { list-style: none; }
 }
 @media (prefers-reduced-motion: reduce) {
   *, *::before, *::after { animation-duration: .01ms !important; animation-iteration-count: 1 !important; transition-duration: .01ms !important; }
-  .reveal { opacity: 1; transform: none; }
+  .js .reveal { opacity: 1; transform: none; }
 }

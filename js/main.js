@@ -1,14 +1,27 @@
 /* =========================================================
    PrintLab 3D — логика страницы
    ========================================================= */
-import { contacts, colors } from "./config.js";
-import { dict } from "./i18n.js";
-import { createModelViewer } from "./model3d.js";
-import { createOrder } from "./order.js";
+import { contacts, colors } from "./config.js?v=5";
+import { dict } from "./i18n.js?v=5";
+import { createModelViewer } from "./model3d.js?v=5";
+import { createOrder } from "./order.js?v=5";
 
 const $ = (s, r = document) => r.querySelector(s);
 const $$ = (s, r = document) => [...r.querySelectorAll(s)];
 const reduced = matchMedia("(prefers-reduced-motion: reduce)").matches;
+
+// Каждый блок запускаем отдельно: если один сломается на старом телефоне,
+// остальное (и главное — сам текст страницы) продолжит работать.
+const safe = (name, fn) => { try { return fn(); } catch (err) { console.error(`[PrintLab] ${name}:`, err); return null; } };
+
+/* ---------- Появление блоков — первым делом, чтобы контент никогда не остался скрытым ---------- */
+safe("reveal", () => {
+  const show = (el) => el.classList.add("is-in");
+  if (reduced || !("IntersectionObserver" in window)) { $$(".reveal").forEach(show); return; }
+  const io = new IntersectionObserver((es) => es.forEach((e) => { if (e.isIntersecting) { show(e.target); io.unobserve(e.target); } }), { rootMargin: "0px 0px -8% 0px" });
+  $$(".reveal").forEach((el) => io.observe(el));
+});
+window.__printlabReady = true; // страховка в index.html видит, что скрипт запустился
 
 /* ---------- Язык ---------- */
 // ссылка ?lang=uz → сохранённый выбор → язык браузера (узбекский) → русский по умолчанию
@@ -26,9 +39,9 @@ function applyLang() {
   $$("[data-i18n-ph]").forEach((el) => el.setAttribute("placeholder", t(el.dataset.i18nPh)));
   $$(".lang button").forEach((b) => b.setAttribute("aria-pressed", String(b.dataset.lang === lang)));
   $("#city").textContent = contacts.city[lang];
-  renderSwatches();
-  updateLinks();
-  order.render();
+  safe("swatches", renderSwatches);
+  safe("links", updateLinks);
+  if (order) safe("order", () => order.render());
 }
 $$(".lang button").forEach((b) => b.addEventListener("click", () => {
   lang = b.dataset.lang;
@@ -57,14 +70,15 @@ if (!contacts.phone) $$('[data-needs="phone"]').forEach((el) => (el.hidden = tru
 /* ---------- 3D-модель ---------- */
 const state = { shape: "ico", color: colors[0] };
 const layerEl = $("#layerNum"), statusEl = $("#layerStatus");
-const viewer = createModelViewer($("#model"), {
+// если 3D не запустилось — подставляем «пустышку», чтобы кнопки не ломали страницу
+const viewer = safe("3d", () => createModelViewer($("#model"), {
   reduced,
   onLayer: (n, total, done) => {
     layerEl.textContent = `${String(n).padStart(2, "0")} / ${total}`;
     statusEl.textContent = done ? t("viewer.done") : t("viewer.layer");
     statusEl.classList.toggle("is-done", done);
   },
-});
+})) || { setShape() {}, setColor() {}, replay() {} };
 
 $$("[data-shape]").forEach((b) => b.addEventListener("click", () => {
   state.shape = b.dataset.shape;
@@ -95,46 +109,45 @@ function updateOrderLink() {
   $("#orderModel").href = tgLink(text);
 }
 $("#replay").addEventListener("click", () => viewer.replay());
-
 /* ---------- Конструктор заказа ---------- */
-const order = createOrder({ root: $("#orderRoot"), colors, t, getLang: () => lang, tgLink });
+const orderRoot = $("#orderRoot");
+const order = orderRoot ? safe("order", () => createOrder({ root: orderRoot, colors, t, getLang: () => lang, tgLink })) : null;
 
 /* ---------- Навигация ---------- */
-const header = $(".header");
-const onScroll = () => header.classList.toggle("is-scrolled", scrollY > 20);
-onScroll(); addEventListener("scroll", onScroll, { passive: true });
+safe("nav", () => {
+  const header = $(".header");
+  const onScroll = () => header.classList.toggle("is-scrolled", scrollY > 20);
+  onScroll(); addEventListener("scroll", onScroll, { passive: true });
 
-const burger = $("#burger"), menu = $("#menu");
-const setMenu = (open) => {
-  burger.setAttribute("aria-expanded", String(open));
-  menu.classList.toggle("is-open", open);
-  document.body.classList.toggle("is-locked", open);
-};
-burger.addEventListener("click", () => setMenu(burger.getAttribute("aria-expanded") !== "true"));
-$$("a", menu).forEach((a) => a.addEventListener("click", () => setMenu(false)));
-addEventListener("keydown", (e) => e.key === "Escape" && setMenu(false));
-matchMedia("(min-width: 900px)").addEventListener("change", (e) => e.matches && setMenu(false));
+  const burger = $("#burger"), menu = $("#menu");
+  const setMenu = (open) => {
+    burger.setAttribute("aria-expanded", String(open));
+    menu.classList.toggle("is-open", open);
+    document.body.classList.toggle("is-locked", open);
+  };
+  burger.addEventListener("click", () => setMenu(burger.getAttribute("aria-expanded") !== "true"));
+  $$("a", menu).forEach((a) => a.addEventListener("click", () => setMenu(false)));
+  addEventListener("keydown", (e) => e.key === "Escape" && setMenu(false));
+  const mq = matchMedia("(min-width: 900px)"), onMq = (e) => e.matches && setMenu(false);
+  // старые iPhone (iOS 13 и ниже) знают только addListener
+  if (mq.addEventListener) mq.addEventListener("change", onMq); else if (mq.addListener) mq.addListener(onMq);
+});
 
-/* ---------- Нижняя панель на телефоне: после первого экрана, кроме блока контактов ---------- */
-const bar = $("#bar"), barState = { past: false, end: false, order: false };
-const updBar = () => {
-  // в конструкторе заказа своя кнопка «Отправить» — панель там не нужна
-  const show = barState.past && !barState.end && !barState.order;
-  bar.classList.toggle("is-shown", show);
-  bar.setAttribute("aria-hidden", String(!show));
-  $$("a", bar).forEach((a) => (a.tabIndex = show ? 0 : -1));
-};
-new IntersectionObserver(([e]) => { barState.past = !e.isIntersecting && e.boundingClientRect.top < 0; updBar(); }, { rootMargin: "0px 0px -30% 0px" }).observe($(".hero"));
-new IntersectionObserver(([e]) => { barState.end = e.isIntersecting; updBar(); }).observe($("#contacts"));
-new IntersectionObserver(([e]) => { barState.order = e.isIntersecting; updBar(); }, { rootMargin: "-20% 0px -20% 0px" }).observe($("#orderRoot"));
+/* ---------- Нижняя панель на телефоне: после первого экрана, кроме конструктора и контактов ---------- */
+safe("bar", () => {
+  if (!("IntersectionObserver" in window)) return;
+  const bar = $("#bar"), barState = { past: false, end: false, order: false };
+  const updBar = () => {
+    // в конструкторе заказа своя кнопка «Отправить» — панель там не нужна
+    const show = barState.past && !barState.end && !barState.order;
+    bar.classList.toggle("is-shown", show);
+    bar.setAttribute("aria-hidden", String(!show));
+    $$("a", bar).forEach((a) => (a.tabIndex = show ? 0 : -1));
+  };
+  new IntersectionObserver(([e]) => { barState.past = !e.isIntersecting && e.boundingClientRect.top < 0; updBar(); }, { rootMargin: "0px 0px -30% 0px" }).observe($(".hero"));
+  new IntersectionObserver(([e]) => { barState.end = e.isIntersecting; updBar(); }).observe($("#contacts"));
+  if (orderRoot) new IntersectionObserver(([e]) => { barState.order = e.isIntersecting; updBar(); }, { rootMargin: "-20% 0px -20% 0px" }).observe(orderRoot);
+});
 
-/* ---------- Появление блоков ---------- */
-if (!reduced) {
-  const io = new IntersectionObserver((es) => es.forEach((e) => { if (e.isIntersecting) { e.target.classList.add("is-in"); io.unobserve(e.target); } }), { rootMargin: "0px 0px -8% 0px" });
-  $$(".reveal").forEach((el) => io.observe(el));
-} else {
-  $$(".reveal").forEach((el) => el.classList.add("is-in"));
-}
-
-$("#year").textContent = new Date().getFullYear();
-applyLang();
+safe("year", () => { $("#year").textContent = new Date().getFullYear(); });
+safe("lang", applyLang);

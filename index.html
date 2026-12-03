@@ -47,8 +47,18 @@
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=Onest:wght@400;500;600;700&family=JetBrains+Mono:wght@500&display=swap" rel="stylesheet">
-  <link rel="stylesheet" href="css/style.css">
-  <script src="js/main.js" type="module"></script>
+  <link rel="stylesheet" href="css/style.css?v=5">
+  <!-- Блоки прячутся для анимации появления, только если работает JS.
+       Страховка: если через 2,5 с скрипт так и не запустился (старый телефон,
+       сбой сети, старая копия в кэше) — показываем всё как есть. -->
+  <script>
+    document.documentElement.classList.add("js");
+    setTimeout(function () {
+      if (window.__printlabReady) return;
+      document.documentElement.classList.remove("js");
+    }, 2500);
+  </script>
+  <script src="js/main.js?v=5" type="module"></script>
 </head>
 <body>
   <a class="skip" href="#main">К содержанию</a>
