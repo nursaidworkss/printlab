@@ -3,6 +3,7 @@
 | Файл `assets/img/` | Где на сайте | Источник |
 |---|---|---|
 | `product-35000.jpg` | «Фиджеты» — наша работа | Фото из Telegram-канала PrintLab 3D (@pechat3d11) |
+| `og-cover.jpg` | Превью ссылки в мессенджерах | Собрана из `product-35000.jpg` и логотипа сайта |
 | `geometry-*.webp` | «Многогранники» (иллюстрация) | Melih Can / Pexels — https://www.pexels.com/photo/3d-printer-crafting-hexagonal-design-30620861/ |
 | `decor-*.webp` | «Подарки и декор» (иллюстрация) | FOX / Pexels — https://www.pexels.com/photo/photo-of-a-3d-printer-printing-a-vase-15686999/ |
 | `parts-*.webp` | «Детали и запчасти» (иллюстрация) | Mikhail Nilov / Pexels — https://www.pexels.com/photo/close-up-photo-of-gear-miniature-9242925/ |
