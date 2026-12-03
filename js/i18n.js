@@ -70,7 +70,7 @@ export const dict = {
     "how.s4Text": "Доставка по Ташкенту. Условия обсудим в переписке.",
 
     "tech.kicker": "Слой 03 — принтер и пластик",
-    "tech.title": "Печатаем на Creality SPARKX i7",
+    "tech.title": "Современный принтер и надёжный пластик",
     "tech.lead": "Современный FDM-принтер: деталь растёт из расплавленного пластика тонкими слоями.",
     "tech.area": "Рабочая область",
     "tech.areaText": "Деталь до 26 × 26 × 25 см за одну печать. Больше — можно напечатать частями и соединить.",
@@ -179,7 +179,7 @@ export const dict = {
     "how.s4Text": "Toshkent bo'ylab yetkazib berish. Shartlarni yozishmada kelishamiz.",
 
     "tech.kicker": "3-qatlam — printer va plastik",
-    "tech.title": "Creality SPARKX i7 da chop etamiz",
+    "tech.title": "Zamonaviy printer va ishonchli plastik",
     "tech.lead": "Zamonaviy FDM-printer: detal eritilgan plastikdan yupqa qatlamlar bilan o'sadi.",
     "tech.area": "Ish maydoni",
     "tech.areaText": "Bir martada 26 × 26 × 25 sm gacha detal. Kattaroq bo'lsa — qismlarga bo'lib chop etib, biriktirish mumkin.",
